@@ -595,7 +595,7 @@ async function deletePlayerFromAPI(name){
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name })
     });
-    if(!res.ok) throw new Error(await res.text());
+    if(!res.ok) throw new Error(res.status + ' ' + await res.text());
     return true;
 }
 
@@ -1017,7 +1017,7 @@ function deleteCurrentPlayer(){
         populatePlayerSelects(); updateView(); updatePlayersList();
         deletePlayerFromAPI(name)
             .then(()=>showStatus('🗑 ' + name + ' removed'))
-            .catch(()=>showStatus('⚠️ Removed locally — server delete failed', true));
+            .catch(e=>alert('Server delete failed: ' + e.message.slice(0,300)));
     });
 }
 
@@ -1031,7 +1031,7 @@ async function deletePlayer(name){
         await deletePlayerFromAPI(name);
         showStatus('🗑 ' + name + ' removed');
     } catch(e) {
-        showStatus('⚠️ Removed locally — server delete failed', true);
+        alert('Server delete failed: ' + e.message.slice(0,300));
     }
 }
 
