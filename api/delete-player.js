@@ -14,6 +14,6 @@ module.exports = async function handler(req, res) {
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error('DELETE error:', err);
-    res.status(500).json({ error: 'Failed to delete' });
+    res.status(500).json({ error: 'Failed to delete', detail: err.message });
   }
 };
